@@ -12,8 +12,6 @@ class Tarea{
 
 
     method esfuerzo()    
-
-
 }
 
 
@@ -118,6 +116,7 @@ class MensajeImperial inherits Mensaje {
         }
     }
 }
+
 
 
 

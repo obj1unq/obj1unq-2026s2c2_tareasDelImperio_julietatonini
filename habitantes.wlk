@@ -1,5 +1,6 @@
 import imperio.*
 
+
 class Persona{
 
     var property energia 
