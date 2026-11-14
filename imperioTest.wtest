@@ -42,4 +42,49 @@ describe "Imperio Inca" {
 
 
 
+
+  // Parte 2: Habitantes
+
+  const cusi = new Campesino(energia = 100, tiempoTareas = 4)
+
+  const tupac = new Elite(energia = 200)
+
+  const cusi2 = new Campesino(energia = 15, tiempoTareas = 4)
+
+
+
+
+  test "Cusi realiza siembra de papa" {
+    
+    cusi.realizarTarea(siembraDePapa)
+    assert.equals(82, cusi.energia())
+  }
+
+
+  test "Cusi realiza ruta Tambo Central" {
+    
+    cusi.realizarTarea(rutaTamboCentral)
+    assert.equals(79, cusi.energia())
+  }
+
+
+  test "Cusi no puede sembrar papas" {
+    
+   assert.throwsException({cusi2.realizarTarea(siembraDePapa)})
+  }
+
+
+  test "Tupac realiza siembra de maiz" {
+    
+    tupac.realizarTarea(siembraDeMaiz)
+    assert.equals(111.25, tupac.energia())
+  }
+
+
+  test "Tupac realiza camino del Sapa Inca" {
+    
+    tupac.realizarTarea(caminoDelSapaInca)
+    assert.equals(137.5, tupac.energia())
+  }
+
 }

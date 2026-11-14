@@ -78,6 +78,20 @@ Mientras que recursos-producidos se resolvió en el punto anterior, el índice s
    * Siembra de maiz en terrazas: 200 - ((1125 / 12) - 5) = 111,25
    * Camino del Sapa Inca: 200 - ((810 / 12) - 5) = 137,5
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Ayllus (Comunidades)
 
 Un Ayllu está compuesto por varias Colcas (zonas)), y de estas colcas se conocen las tareas que están habilitadas para realizarse en cada una. 
