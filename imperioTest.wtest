@@ -1,11 +1,134 @@
 import imperio.*
 import habitantes.*
+import comunidades.*
+
 
 describe "Imperio Inca" {
+
+  // Parte 1: Tareas
+
+  const papa = new Cultivo (esfuerzoDeCultivo  = 1.2)
+
+  const siembraDePapa = new SiembraEnValle (cultivo = papa)
+
+  const maiz = new Cultivo(esfuerzoDeCultivo = 1.5)
+
+  const siembraDeMaiz = new SiembraEnTerrazas(cultivo = maiz)
+
+  const rutaTamboCentral = new Mensaje()
+
+  const caminoDelSapaInca = new MensajeImperial()
+
  
   test "Tareas de siembra" {
+    
+    // siembra de papa en el valle
+    assert.equals(180, siembraDePapa.recursosProducidos(4))
+    assert.equals(420, siembraDePapa.recursosProducidos(10))
+
+
+    // siembra de maiz en terraza
+    assert.equals(900, siembraDeMaiz.recursosProducidos(5))
+    assert.equals(1125, siembraDeMaiz.recursosProducidos(7))
+
+
+    //  Ruta Tambo Central
+    assert.equals(210, rutaTamboCentral.recursosProducidos(4))
+    assert.equals(525, rutaTamboCentral.recursosProducidos(10))
+
+
+    // Camino del Sapa Inca
+    assert.equals(270, caminoDelSapaInca.recursosProducidos(4))
+    assert.equals(810, caminoDelSapaInca.recursosProducidos(10))
   }
 
 
 
+
+  // Parte 2: Habitantes
+
+  const cusi = new Campesino(energia = 100, tiempoTareas = 4)
+
+  const tupac = new Elite(energia = 200)
+
+  const cusi2 = new Campesino(energia = 15, tiempoTareas = 4)
+
+
+
+
+  test "Cusi realiza siembra de papa" {
+    
+    cusi.realizarTarea(siembraDePapa)
+    assert.equals(82, cusi.energia())
+  }
+
+
+  test "Cusi realiza ruta Tambo Central" {
+    
+    cusi.realizarTarea(rutaTamboCentral)
+    assert.equals(79, cusi.energia())
+  }
+
+
+  test "Cusi no puede sembrar papas" {
+    
+   assert.throwsException({cusi2.realizarTarea(siembraDePapa)})
+  }
+
+
+  test "Tupac realiza siembra de maiz" {
+    
+    tupac.realizarTarea(siembraDeMaiz)
+    assert.equals(111.25, tupac.energia())
+  }
+
+
+  test "Tupac realiza camino del Sapa Inca" {
+    
+    tupac.realizarTarea(caminoDelSapaInca)
+    assert.equals(137.5, tupac.energia())
+  }
+
+
+
+  // Parte 3: Ayllus y Colcas
+
+  const aylluReal = new Ayllu()
+
+  const colcaAgricola = new Colca()
+
+  const colcaCentral = new Colca()
+
+
+  method initialize(){
+    aylluReal.agregarColca(colcaAgricola)
+    aylluReal.agregarColca(colcaCentral)
+    colcaAgricola.agregarTarea(siembraDePapa)
+    colcaAgricola.agregarTarea(siembraDeMaiz)
+    colcaCentral.agregarTarea(rutaTamboCentral)
+    colcaCentral.agregarTarea(caminoDelSapaInca)
+  }
+
+
+  test "ALa mejor Colca para Cusi y Tupac" {
+    
+    assert.equals(colcaAgricola, aylluReal.laMejorColcaPara(tupac))
+    assert.equals(colcaAgricola, aylluReal.laMejorColcaPara(cusi))
+  }
+
+
+
+  test "Colcas suaves para Cusi y Tupac" {
+    
+    assert.equals(#{}, aylluReal.colcasSuavesPara(tupac))
+    assert.equals(#{colcaAgricola}, aylluReal.colcasSuavesPara(cusi))
+  }
+
+
+
+  test "Tareas mas exigentes para Cusi y Tupac" {
+    
+    assert.equals(#{siembraDeMaiz, caminoDelSapaInca}, aylluReal.lasTareasMaxExigentesPara(cusi))
+    assert.equals(#{siembraDeMaiz, caminoDelSapaInca}, aylluReal.lasTareasMaxExigentesPara(tupac))
+  }
 }
